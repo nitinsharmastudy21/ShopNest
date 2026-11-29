@@ -3,6 +3,7 @@ import {useNavigate} from 'react-router-dom';
 import {AuthContext} from '../context/AuthContext';
 import '../styles/auth.css';
 import { Link } from "react-router-dom";
+import { API_BASE_URL } from "../api";
 
 const Login = () => {
     const [email, setEmail] = React.useState('');
@@ -13,7 +14,7 @@ const Login = () => {
     const handleSubmit = async (e) => {
         e.preventDefault();
         try {
-            const response = await fetch('http://localhost:5000/api/auth/login', {
+            const response = await fetch(`${API_BASE_URL}/api/auth/login`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'

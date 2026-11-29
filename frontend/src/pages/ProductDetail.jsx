@@ -3,6 +3,7 @@ import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
 import { addToCart } from '../redux/cartSlice';
+import { API_BASE_URL } from "../api";
 import '../styles/product.css';
 
 const ProductDetail = () => {
@@ -21,7 +22,7 @@ const ProductDetail = () => {
         const fetchProduct = async () => {
             try {
                 const response = await fetch(
-                    `http://localhost:5000/api/products/${id}`
+                    `${API_BASE_URL}/api/products/${id}`
                 );
 
                 if (!response.ok) {

@@ -1,6 +1,7 @@
 import React, { useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { AuthContext } from "../context/AuthContext";
+import { API_BASE_URL } from "../api";
 import "../styles/admin.css";
 
 const AdminProducts = () => {
@@ -15,7 +16,7 @@ const AdminProducts = () => {
         setLoading(true);
         setError("");
         try {
-            const response = await fetch("http://localhost:5000/api/products");
+            const response = await fetch(`${API_BASE_URL}/api/products`);
             const data = await response.json();
             if (!response.ok) throw new Error(data.message || "Could not load products.");
             setProducts(Array.isArray(data) ? data : []);
@@ -45,7 +46,7 @@ const AdminProducts = () => {
         setBusyId(product._id);
         setError("");
         try {
-            const response = await fetch(`http://localhost:5000/api/products/${product._id}`, {
+            const response = await fetch(`${API_BASE_URL}/api/products/${product._id}`, {
                 method: "DELETE",
                 headers: { Authorization: `Bearer ${user.token}` }
             });

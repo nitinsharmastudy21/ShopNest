@@ -14,15 +14,16 @@ connectDB();
 const app = express();
 
 const PORT = process.env.PORT || 5000;
+const allowedOrigins = [
+  "http://localhost:3000",
+  process.env.CLIENT_URL,
+].filter(Boolean);
 
 // Middlewares
-app.use(cors(
-
-  {
-    origin: 'http://localhost:3000', // Replace with your frontend URL
-    credentials: true, // Allow cookies to be sent
-  }
-));
+app.use(cors({
+  origin: allowedOrigins,
+  credentials: true,
+}));
 app.use(express.json());  
 app.use(express.urlencoded({ extended: true }));
 
@@ -39,5 +40,5 @@ app.use('/api/analytics', require('./routes/analyticsRoutes.js'));
 
 // Start Server
 app.listen(PORT, () => {
-  console.log(`Server is running on http://localhost:${PORT}`);
+  console.log(`Server is running on port ${PORT}`);
 });

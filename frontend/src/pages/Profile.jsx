@@ -1,6 +1,7 @@
 import React, { useContext, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { AuthContext } from "../context/AuthContext";
+import { API_BASE_URL } from "../api";
 import "../styles/profile.css";
 
 const Profile = () => {
@@ -25,7 +26,7 @@ const Profile = () => {
             setOrdersLoading(true);
             setOrdersError("");
             try {
-                const response = await fetch("http://localhost:5000/api/orders/myorders", {
+                const response = await fetch(`${API_BASE_URL}/api/orders/myorders`, {
                     headers: { Authorization: `Bearer ${user.token}` }
                 });
                 const data = await response.json();
@@ -58,7 +59,7 @@ const Profile = () => {
         setProfileError("");
         setNotice("");
         try {
-            const response = await fetch("http://localhost:5000/api/auth/profile", {
+            const response = await fetch(`${API_BASE_URL}/api/auth/profile`, {
                 method: "PUT",
                 headers: {
                     "Content-Type": "application/json",

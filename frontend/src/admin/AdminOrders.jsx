@@ -1,5 +1,6 @@
 import React, { useCallback, useContext, useEffect, useState } from "react";
 import { AuthContext } from "../context/AuthContext";
+import { API_BASE_URL } from "../api";
 import "../styles/admin.css";
 
 const orderStatuses = ["pending", "shipped", "delivered"];
@@ -15,7 +16,7 @@ const AdminOrders = () => {
         setLoading(true);
         setError("");
         try {
-            const response = await fetch("http://localhost:5000/api/orders", {
+            const response = await fetch(`${API_BASE_URL}/api/orders`, {
                 headers: { Authorization: `Bearer ${user.token}` }
             });
             const data = await response.json();
@@ -36,7 +37,7 @@ const AdminOrders = () => {
         setBusyId(orderId);
         setError("");
         try {
-            const response = await fetch(`http://localhost:5000/api/orders/${orderId}/status`, {
+            const response = await fetch(`${API_BASE_URL}/api/orders/${orderId}/status`, {
                 method: "PUT",
                 headers: {
                     "Content-Type": "application/json",

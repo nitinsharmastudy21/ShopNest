@@ -1,6 +1,7 @@
 import React, { useContext, useState } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
 import { AuthContext } from "../context/AuthContext";
+import { API_BASE_URL } from "../api";
 import "../styles/auth.css";
 import "../styles/admin-login.css";
 
@@ -27,7 +28,7 @@ const AdminLogin = () => {
         try {
             const isSignup = mode === "signup";
             const response = await fetch(
-                `http://localhost:5000/api/auth/${isSignup ? "admin-register" : "login"}`,
+                `${API_BASE_URL}/api/auth/${isSignup ? "admin-register" : "login"}`,
                 {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },

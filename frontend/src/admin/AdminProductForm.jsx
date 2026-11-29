@@ -1,6 +1,7 @@
 import React, { useContext, useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { AuthContext } from "../context/AuthContext";
+import { API_BASE_URL } from "../api";
 import "../styles/admin.css";
 
 const emptyProduct = {
@@ -27,7 +28,7 @@ const AdminProductForm = ({ editing = false }) => {
             setLoading(true);
             setError("");
             try {
-                const response = await fetch(`http://localhost:5000/api/products/${id}`);
+                const response = await fetch(`${API_BASE_URL}/api/products/${id}`);
                 const data = await response.json();
                 if (!response.ok) throw new Error(data.message || "Could not load product.");
                 setForm({
@@ -58,7 +59,7 @@ const AdminProductForm = ({ editing = false }) => {
         setError("");
         try {
             const response = await fetch(
-                `http://localhost:5000/api/products${editing ? `/${id}` : ""}`,
+                `${API_BASE_URL}/api/products${editing ? `/${id}` : ""}`,
                 {
                     method: editing ? "PUT" : "POST",
                     headers: {

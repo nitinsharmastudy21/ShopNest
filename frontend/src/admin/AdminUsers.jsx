@@ -1,5 +1,6 @@
 import React, { useContext, useEffect, useState } from "react";
 import { AuthContext } from "../context/AuthContext";
+import { API_BASE_URL } from "../api";
 import "../styles/admin.css";
 
 const AdminUsers = () => {
@@ -15,7 +16,7 @@ const AdminUsers = () => {
             setLoading(true);
             setError("");
             try {
-                const response = await fetch("http://localhost:5000/api/auth/users", {
+                const response = await fetch(`${API_BASE_URL}/api/auth/users`, {
                     headers: { Authorization: `Bearer ${user.token}` }
                 });
                 const data = await response.json();

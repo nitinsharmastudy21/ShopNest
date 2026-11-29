@@ -1,6 +1,7 @@
 
 import React, { useState, useEffect } from 'react';
 import ProductCard from '../components/ProductCard';
+import { API_BASE_URL } from "../api";
 import '../styles/home.css';
 
 const Home = () => {
@@ -11,7 +12,7 @@ const Home = () => {
         const fetchProducts = async () => {
             try {
                 const response = await fetch(
-                    'http://localhost:5000/api/products'
+                    `${API_BASE_URL}/api/products`
                 );
 
                 if (!response.ok) {

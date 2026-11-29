@@ -1,6 +1,7 @@
 import React, { useContext, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { AuthContext } from "../context/AuthContext";
+import { API_BASE_URL } from "../api";
 import "../styles/admin.css";
 
 const AdminDashboard = () => {
@@ -11,7 +12,7 @@ const AdminDashboard = () => {
     useEffect(() => {
         const fetchStats = async () => {
             try {
-                const response = await fetch("http://localhost:5000/api/analytics", {
+                const response = await fetch(`${API_BASE_URL}/api/analytics`, {
                     headers: { Authorization: `Bearer ${user?.token || ""}` }
                 });
                 const data = await response.json();
