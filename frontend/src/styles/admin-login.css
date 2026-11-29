@@ -1,0 +1,236 @@
+.admin-login-page {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 0.9fr);
+    min-height: min(720px, calc(100vh - 76px));
+    background: #fff;
+}
+
+.admin-login-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: min(100%, 500px);
+    margin: 0 auto;
+    padding: 52px 36px;
+}
+
+.admin-login-brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 58px;
+    color: #111827;
+    font-size: 1.15rem;
+    font-weight: 850;
+}
+
+.admin-login-mark {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: #ea580c;
+    color: #fff;
+    font-size: 1.2rem;
+}
+
+.admin-login-brand small {
+    margin-left: 5px;
+    color: #ea580c;
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+}
+
+.admin-login-eyebrow {
+    color: #ea580c;
+    font-size: 0.72rem;
+    font-weight: 850;
+    letter-spacing: 0.13em;
+}
+
+.admin-login-panel h1 {
+    margin-top: 9px;
+    color: #111827;
+    font-size: clamp(2rem, 4vw, 2.7rem);
+    letter-spacing: -0.05em;
+    line-height: 1.12;
+}
+
+.admin-login-intro {
+    max-width: 380px;
+    margin: 12px 0 25px;
+    color: #64748b;
+}
+
+.admin-login-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    margin-bottom: 14px;
+    padding: 4px;
+    border-radius: 10px;
+    background: #f1f5f9;
+}
+
+.admin-login-tabs button {
+    min-height: 39px;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: #64748b;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 750;
+    cursor: pointer;
+}
+
+.admin-login-tabs button.is-active {
+    background: #fff;
+    color: #c2410c;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1);
+}
+
+.admin-login-tabs button:disabled {
+    cursor: wait;
+}
+
+.admin-login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.admin-login-form label {
+    margin-top: 8px;
+    color: #334155;
+    font-size: 0.85rem;
+    font-weight: 750;
+}
+
+.admin-login-form input {
+    width: 100%;
+    height: 49px;
+    padding: 0 13px;
+    border: 1px solid #dbe1e8;
+    border-radius: 9px;
+    background: #fff;
+    color: #111827;
+    font: inherit;
+}
+
+.admin-login-form input:focus {
+    border-color: #ea580c;
+    outline: 3px solid rgba(234, 88, 12, 0.12);
+}
+
+.admin-login-form button {
+    height: 49px;
+    margin-top: 14px;
+    border: 0;
+    border-radius: 9px;
+    background: #ea580c;
+    color: #fff;
+    font: inherit;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background 160ms ease;
+}
+
+.admin-login-form button:hover:not(:disabled) {
+    background: #c2410c;
+}
+
+.admin-login-form button:disabled {
+    cursor: wait;
+    opacity: 0.7;
+}
+
+.admin-login-error {
+    margin-bottom: 14px;
+    padding: 11px 13px;
+    border-radius: 9px;
+    background: #fef2f2;
+    color: #b91c1c;
+    font-size: 0.9rem;
+}
+
+.admin-login-back-link {
+    align-self: flex-start;
+    margin-top: 20px;
+    color: #64748b;
+    font-size: 0.9rem;
+}
+
+.admin-login-back-link:hover {
+    color: #c2410c;
+}
+
+.admin-login-aside {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 100%;
+    padding: clamp(36px, 7vw, 80px);
+    background:
+        radial-gradient(circle at 85% 12%, rgba(251, 146, 60, 0.38), transparent 18rem),
+        linear-gradient(145deg, #7c2d12, #c2410c 55%, #ea580c);
+    color: #fff;
+}
+
+.admin-login-aside > div {
+    max-width: 480px;
+    margin: auto;
+}
+
+.admin-login-aside span {
+    color: #fed7aa;
+    font-size: 0.72rem;
+    font-weight: 850;
+    letter-spacing: 0.15em;
+}
+
+.admin-login-aside h2 {
+    margin-top: 18px;
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    letter-spacing: -0.055em;
+    line-height: 1.05;
+}
+
+.admin-login-aside p {
+    max-width: 360px;
+    margin-top: 20px;
+    color: #ffedd5;
+    font-size: 1.05rem;
+    line-height: 1.7;
+}
+
+.admin-login-aside > a {
+    align-self: flex-start;
+    color: #ffedd5;
+    font-size: 0.9rem;
+}
+
+.admin-login-aside > a:hover {
+    color: #fff;
+    text-decoration: underline;
+}
+
+@media (max-width: 760px) {
+    .admin-login-page {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-login-panel {
+        min-height: 650px;
+        padding: 36px 24px;
+    }
+
+    .admin-login-brand {
+        margin-bottom: 42px;
+    }
+
+    .admin-login-aside {
+        display: none;
+    }
+}

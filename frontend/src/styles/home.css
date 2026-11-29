@@ -1,0 +1,36 @@
+.hero-banner {
+    padding: clamp(3.5rem, 9vw, 7rem) 1.5rem;
+    background:
+        radial-gradient(circle at 15% 20%, rgba(251, 146, 60, 0.35), transparent 24rem),
+        linear-gradient(135deg, #9a3412, #ea580c 58%, #fb923c);
+    color: #fff;
+    text-align: center;
+}
+
+.hero-banner h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    line-height: 1.15;
+}
+
+.hero-banner p {
+    margin-top: 0.75rem;
+    font-size: clamp(1rem, 2vw, 1.25rem);
+}
+
+.products-section {
+    width: calc(100% - 2rem);
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 0;
+}
+
+.products-section h2 {
+    margin-bottom: 1rem;
+    font-size: 1.75rem;
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 1rem;
+}
